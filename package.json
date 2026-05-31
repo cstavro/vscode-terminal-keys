@@ -1,0 +1,94 @@
+{
+  "name": "terminal-key-mode",
+  "displayName": "Terminal Key Mode",
+  "description": "Toggle between sending all keybindings to the shell or using normal VSCode keybinding behavior in the integrated terminal",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalKeyMode.toggle",
+        "title": "Terminal Key Mode: Toggle",
+        "category": "Terminal"
+      },
+      {
+        "command": "terminalKeyMode.setNormal",
+        "title": "Terminal Key Mode: Set Normal Mode",
+        "category": "Terminal"
+      },
+      {
+        "command": "terminalKeyMode.setShellPassthrough",
+        "title": "Terminal Key Mode: Set Shell Passthrough Mode",
+        "category": "Terminal"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Key Mode",
+      "properties": {
+        "terminalKeyMode.overrideCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Commands whose keybindings should always be handled by VSCode, even in Shell Passthrough mode. The extension's own commands are always included automatically."
+        },
+        "terminalKeyMode.normalModeCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Additional commands that should work in the terminal when in Normal mode. These are added to `#terminal.integrated.commandsToSkipShell#`. Example: `workbench.action.toggleSidebarVisibility` for Ctrl+B."
+        },
+        "terminalKeyMode.statusBarAlignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "Alignment of the status bar item."
+        },
+        "terminalKeyMode.statusBarPriority": {
+          "type": "number",
+          "default": 100,
+          "description": "Priority of the status bar item."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "terminalKeyMode.toggle",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "compile": "node esbuild.js",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.120.0",
+    "@typescript-eslint/eslint-plugin": "^8.60.0",
+    "@typescript-eslint/parser": "^8.60.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.4.1",
+    "typescript": "^6.0.3"
+  }
+}
